@@ -1,0 +1,28 @@
+# Copyright (C) 2026 Savoir-faire Linux, Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# short-description: SEAPATH OSTree disk image (x86_64 EFI)
+# long-description:
+# Four-partition GPT layout consumed by meta-updater's image_types_ostree
+# post-processing:
+#   1. ESP (vfat)        — systemd-boot + BLS entries written by ostree
+#   2. otaroot (btrfs)   — OSTree-managed sysroot (/ostree, deployments)
+#   3. log (ext4)        — /var/log, kept off the ostree commit
+#   4. persistent (ext4) — site-local config, extrausers DB, /var/sota, /home
+
+bootloader --ptable gpt --timeout=3 --append="rootflags=subvol=root rw quiet"
+
+part /boot --source bootimg-efi \
+           --sourceparams="loader=systemd-boot" \
+           --ondisk sda --label esp --part-type EF00 \
+           --align 1024 --fixed-size 256M --active
+
+part / --source rootfs \
+       --ondisk sda --fstype=btrfs --label otaroot \
+       --align 1024 --size 6G
+
+part /var/log --ondisk sda --fstype=ext4 --label log \
+              --align 1024 --size 4G --use-uuid
+
+part /var/persistent --ondisk sda --fstype=ext4 --label persistent \
+                     --align 1024 --size 4G --use-uuid

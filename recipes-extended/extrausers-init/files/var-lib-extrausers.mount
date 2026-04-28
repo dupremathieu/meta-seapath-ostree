@@ -1,0 +1,19 @@
+# Copyright (C) 2026 Savoir-faire Linux, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=Bind /var/persistent/extrausers to /var/lib/extrausers
+DefaultDependencies=no
+After=seapath-extrausers-init.service
+Requires=seapath-extrausers-init.service
+Before=systemd-user-sessions.service multi-user.target
+RequiresMountsFor=/var/persistent
+
+[Mount]
+What=/var/persistent/extrausers
+Where=/var/lib/extrausers
+Type=none
+Options=bind
+
+[Install]
+WantedBy=multi-user.target

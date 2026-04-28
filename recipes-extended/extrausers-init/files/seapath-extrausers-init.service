@@ -1,0 +1,18 @@
+# Copyright (C) 2026 Savoir-faire Linux, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+[Unit]
+Description=Seed /var/persistent/extrausers on first boot
+DefaultDependencies=no
+After=local-fs.target var-persistent.mount
+Before=var-lib-extrausers.mount systemd-user-sessions.service multi-user.target
+ConditionPathExists=!/var/persistent/.extrausers-seeded
+RequiresMountsFor=/var/persistent
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/seapath/extrausers-init.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

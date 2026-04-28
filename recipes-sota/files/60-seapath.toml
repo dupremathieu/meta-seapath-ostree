@@ -1,0 +1,25 @@
+# Copyright (C) 2026 Savoir-faire Linux, Inc.
+# SPDX-License-Identifier: Apache-2.0
+#
+# SEAPATH defaults for aktualizr-lite. Drop a 90-*.toml under
+# /var/persistent/sota/conf.d/ to override the Uptane repo URL on a
+# per-site basis.
+
+[storage]
+type = "sqlite"
+path = "/var/sota"
+sqldb_path = "/var/sota/sql.db"
+
+[pacman]
+type = "ostree"
+os = "seapath"
+sysroot = "/sysroot"
+booted = "staged"
+
+[uptane]
+polling_sec = 300
+repo_server = "https://example.invalid/repo"
+
+[bootloader]
+reboot_sentinel_dir = "/var/run/aktualizr-session"
+reboot_command = "/sbin/reboot"

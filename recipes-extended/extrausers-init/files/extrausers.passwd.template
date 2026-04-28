@@ -1,0 +1,1 @@
+admin:x:1000:1000:SEAPATH site administrator:/home/admin:/bin/bash
